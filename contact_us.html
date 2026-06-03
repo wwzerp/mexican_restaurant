@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>No Taco 'Bout It – Contactos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Playfair+Display:wght@400;700&family=Nunito:wght@300;400;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .contact-wrap { max-width: 1100px; margin: 0 auto; padding: 4rem 2rem; }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1.6fr;
+      gap: 3rem; align-items: start;
+    }
+
+    /* Info cards */
+    .info-section h3 { font-family: var(--font-titulo); font-size: 1.5rem; color: var(--castanho-esc); margin-bottom: 1.5rem; }
+    .info-card {
+      display: flex; gap: 1rem; align-items: flex-start;
+      padding: 1.2rem; background: var(--branco); border-radius: var(--radius);
+      box-shadow: 0 2px 12px var(--sombra); margin-bottom: 1rem;
+      border-left: 4px solid transparent; transition: var(--trans);
+    }
+    .info-card:hover { border-left-color: var(--amarelo); transform: translateX(5px); }
+    .info-card .ic { font-size: 1.8rem; }
+    .info-card strong { display: block; color: var(--castanho-esc); font-weight: 800; margin-bottom: 0.2rem; font-size: 0.95rem; }
+    .info-card span { color: var(--texto-suave); font-size: 0.9rem; line-height: 1.5; }
+
+    /* Mapa placeholder */
+    .mapa {
+      background: linear-gradient(135deg, #ede0cc, #f5ead8);
+      border-radius: var(--radius); height: 190px;
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; border: 2px dashed var(--amarelo);
+      color: var(--texto-suave); gap: 6px; margin-top: 1.5rem;
+    }
+    .mapa span { font-size: 2.5rem; }
+    .mapa p { font-size: 0.9rem; font-weight: 700; }
+    .mapa small { font-size: 0.82rem; }
+
+    /* Forms */
+    .forms-section { display: flex; flex-direction: column; gap: 2rem; }
+    .form-box {
+      background: var(--branco); border-radius: 20px;
+      padding: 2.2rem; box-shadow: 0 4px 22px var(--sombra);
+      border-top: 4px solid var(--amarelo);
+    }
+    .form-box h3 { font-family: var(--font-titulo); font-size: 1.35rem; color: var(--castanho-esc); margin-bottom: 1.4rem; }
+
+    /* Redes sociais */
+    .redes-wrap { padding: 3rem 2rem; background: var(--castanho-esc); }
+    .redes-inner { max-width: 700px; margin: 0 auto; text-align: center; }
+    .redes-inner h2 { font-family: var(--font-display); font-size: 2rem; color: var(--amarelo); margin-bottom: 0.6rem; }
+    .redes-inner p { color: rgba(255,255,255,0.7); margin-bottom: 2rem; }
+    .redes-grid { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .rede-btn {
+      padding: 12px 24px; border-radius: 30px; font-weight: 800; font-size: 0.9rem;
+      cursor: pointer; border: 2px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08);
+      color: #fff; transition: var(--trans); font-family: var(--font-corpo);
+    }
+    .rede-btn:hover { background: var(--amarelo); color: var(--castanho-esc); border-color: var(--amarelo); transform: translateY(-3px); }
+
+    @media(max-width:768px) { .contact-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="index.html" class="nav-logo">
+   <span class="nav-logo-icon"><img src="imagens\Gemini_Generated_Image_n6aacrn6aacrn6aa-Photoroom (1).png"></span>
+    <span class="nav-logo-nome">No Taco 'Bout It</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Início</a></li>
+    <li><a href="about.html">Sobre Nós</a></li>
+    <li><a href="products.html">Menu</a></li>
+    <li><a href="contact_us.html">Contactos</a></li>
+    <li><a href="login.html" class="nav-cta">Entrar</a></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <span class="page-header-icon"></span>
+  <h1>Fala Connosco</h1>
+  <p>Reservas, dúvidas ou só para dizer olá!</p>
+</div>
+
+<div class="contact-wrap">
+  <div class="contact-grid">
+
+    <!-- INFO -->
+    <div class="info-section fade-up">
+      <h3>Onde nos encontrar</h3>
+      <div class="info-card">
+        <span class="ic"></span>
+        <div>
+          <strong>Morada</strong>
+          <span>Rio Maior, 42<br/>Avenida Paulo VI · Santarém, Portugal</span>
+        </div>
+      </div>
+      <div class="info-card">
+        <span class="ic"></span>
+        <div>
+          <strong>Telefone</strong>
+          <span>+351 210 000 000</span>
+        </div>
+      </div>
+      <div class="info-card">
+        <span class="ic"></span>
+        <div>
+          <strong>Email</strong>
+          <span>info@tacoboutit.pt</span>
+        </div>
+      </div>
+      <div class="info-card">
+        <span class="ic"></span>
+        <div>
+          <strong>Horário de Funcionamento</strong>
+          <span>Seg–Sex: 12h–15h e 19h–23h<br/>Sáb–Dom: 12h–00h (ininterrupto)</span>
+        </div>
+      </div>
+      <div class="info-card">
+        <span class="ic"></span>
+        <div>
+          <strong>Música ao Vivo</strong>
+          <span>Todas as Sextas-feiras a partir das 20h<br/>Entrada gratuita com reserva</span>
+        </div>
+      </div>
+      <div class="mapa">
+        <span>🗺️</span>
+        <p>Rio Maior, Santarém</p>
+        <small>Avenida Paulo VI, 42</small>
+      </div>
+    </div>
+
+    <!-- FORMS -->
+    <div class="forms-section">
+
+      <!-- Formulário de Contacto -->
+      <div class="form-box fade-up">
+        <h3>Enviar Mensagem</h3>
+        <form onsubmit="enviarMsg(event)">
+          <div class="form-row">
+            <div class="form-grupo">
+              <label for="c-nome">Nome</label>
+              <input type="text" id="c-nome" placeholder="O teu nome" required/>
+            </div>
+            <div class="form-grupo">
+              <label for="c-tel">Telefone</label>
+              <input type="tel" id="c-tel" placeholder="+351 9XX XXX XXX"/>
+            </div>
+          </div>
+          <div class="form-grupo">
+            <label for="c-email">Email</label>
+            <input type="email" id="c-email" placeholder="o.teu@email.com" required/>
+          </div>
+          <div class="form-grupo">
+            <label for="c-assunto">Assunto</label>
+            <select id="c-assunto">
+              <option>Reserva de mesa</option>
+              <option>Informações sobre o menu</option>
+              <option>Evento privado / Festa</option>
+              <option>Alergias / Dietas especiais</option>
+              <option>Reclamação</option>
+              <option>Sugestão</option>
+              <option>Outro</option>
+            </select>
+          </div>
+          <div class="form-grupo">
+            <label for="c-msg">Mensagem</label>
+            <textarea id="c-msg" placeholder="Escreve aqui a tua mensagem..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-vermelho btn-full">Enviar Mensagem</button>
+        </form>
+      </div>
+
+      <!-- Formulário de Reserva -->
+      <div class="form-box fade-up">
+        <h3>Reservar Mesa</h3>
+        <form onsubmit="reservar(event)">
+          <div class="form-grupo">
+            <label for="r-nome">Nome da Reserva</label>
+            <input type="text" id="r-nome" placeholder="Nome para a reserva" required/>
+          </div>
+          <div class="form-row">
+            <div class="form-grupo">
+              <label for="r-data">Data</label>
+              <input type="date" id="r-data" required/>
+            </div>
+            <div class="form-grupo">
+              <label for="r-hora">Hora</label>
+              <input type="time" id="r-hora" min="12:00" max="23:00" required/>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-grupo">
+              <label for="r-pessoas">Nº de Pessoas</label>
+              <select id="r-pessoas">
+                <option>1 pessoa</option>
+                <option selected>2 pessoas</option>
+                <option>3–4 pessoas</option>
+                <option>5–6 pessoas</option>
+                <option>7–10 pessoas</option>
+                <option>Grupo +10</option>
+              </select>
+            </div>
+            <div class="form-grupo">
+              <label for="r-ocasiao">Ocasião</label>
+              <select id="r-ocasiao">
+                <option>Jantar normal</option>
+                <option>Aniversário</option>
+                <option>Evento de empresa</option>
+                <option>Celebração especial</option>
+                <option>Outro</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grupo">
+            <label for="r-notas">Notas (alergias, pedidos especiais…)</label>
+            <textarea id="r-notas" placeholder="Ex: vegetariano, aniversário com bolo, mesa junto à janela..." style="min-height:75px;"></textarea>
+          </div>
+          <button type="submit" class="btn btn-verde btn-full">Confirmar Reserva</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- REDES SOCIAIS -->
+<div class="redes-wrap">
+  <div class="redes-inner">
+    <h2>Segue-nos nas Redes</h2>
+    <p>Novidades, promoções e pratos do dia todos os dias!</p>
+    <div class="redes-grid">
+      <button class="rede-btn" onclick="toast('📸 Instagram: @elsabor.pt')">Instagram</button>
+      <button class="rede-btn" onclick="toast('📘 Facebook: /ElSaborLisboa')">Facebook</button>
+      <button class="rede-btn" onclick="toast('🎵 TikTok: @elsabor.pt')">TikTok</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div class="footer-logo-txt">No Taco 'Bout It</div>
+      <p>Estamos aqui para te receber com um sorriso e um taco!</p>
+      <div style="margin-top:0.5rem; font-size:1.2rem; letter-spacing:4px">🇲🇽 🇵🇹</div>
+    </div>
+    <div class="footer-col">
+      <h4>Páginas</h4>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="about.html">Sobre Nós</a></li>
+        <li><a href="products.html">Menu</a></li>
+        <li><a href="login.html">Entrar</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Horário</h4>
+      <p>Seg–Sex: 12h–15h / 19h–23h</p>
+      <p>Sáb–Dom: 12h–00h</p>
+    </div>
+    <div class="footer-col">
+      <h4>Redes Sociais</h4>
+      <p>@elsabor.pt</p>
+      <p>/ElSaborLisboa</p>
+      <p>@elsabor.pt</p>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 No Taco 'Bout It &nbsp;|&nbsp; Projeto de Área de Integração – 10º Ano</div>
+</footer>
+
+<script src="main.js"></script>
+<script>
+  function enviarMsg(e) {
+    e.preventDefault();
+    const nome = document.getElementById('c-nome').value;
+    const email = document.getElementById('c-email').value;
+    const msg = document.getElementById('c-msg').value;
+    if (!nome || !email || !msg) { toast('⚠️ Preenche todos os campos obrigatórios!'); return; }
+    toast('📩 Mensagem enviada! Respondemos em breve.');
+    e.target.reset();
+  }
+
+  function reservar(e) {
+    e.preventDefault();
+    const nome = document.getElementById('r-nome').value;
+    const data = document.getElementById('r-data').value;
+    const hora = document.getElementById('r-hora').value;
+    if (!nome || !data || !hora) { toast('⚠️ Preenche todos os campos obrigatórios!'); return; }
+    toast(`🍽️ Reserva de ${nome} para ${data} às ${hora} confirmada!`);
+    e.target.reset();
+  }
+</script>
+</body>
+</html>

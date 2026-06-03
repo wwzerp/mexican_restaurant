@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>No Taco 'Bout It – Sobre Nós</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Playfair+Display:wght@400;700&family=Nunito:wght@300;400;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* ===== ABOUT GRID ===== */
+    .about-wrap { max-width: 1100px; margin: 0 auto; padding: 4rem 2rem; }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center; margin-bottom: 4rem;
+    }
+    .about-txt h2 { font-family: var(--font-titulo); font-size: 2rem; color: var(--castanho-esc); margin-bottom: 1rem; }
+    .about-txt p { color: var(--texto-suave); line-height: 1.85; margin-bottom: 1rem; font-size: 0.97rem; }
+    .about-visual {
+      background: linear-gradient(135deg, var(--vermelho), var(--laranja));
+      border-radius: 24px; padding: 3rem; text-align: center;
+      color: #fff; box-shadow: 0 14px 40px var(--sombra-forte);
+    }
+    .about-visual .big-emoji { font-size: 4.5rem; display: block; margin-bottom: 1rem; }
+    .about-visual h3 { font-family: var(--font-display); font-size: 2rem; margin-bottom: 0.4rem; }
+    .about-visual p { opacity: 0.88; }
+
+    /* ===== VALORES ===== */
+    .valores-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px,1fr));
+      gap: 1.4rem; margin-top: 2.5rem;
+    }
+    .val-card {
+      background: var(--branco); border-radius: var(--radius);
+      padding: 1.5rem; text-align: center;
+      border-top: 4px solid var(--amarelo);
+      box-shadow: 0 2px 12px var(--sombra);
+      transition: var(--trans);
+    }
+    .val-card:hover { transform: translateY(-6px); box-shadow: 0 10px 28px var(--sombra); }
+    .val-card .vi { font-size: 2rem; margin-bottom: 0.5rem; }
+    .val-card h4 { color: var(--castanho-esc); font-weight: 800; margin-bottom: 0.3rem; }
+    .val-card p { color: var(--texto-suave); font-size: 0.88rem; }
+
+    /* ===== 5W3H ===== */
+    .metodologia {
+      background: linear-gradient(135deg, #fffdf5, #fff8e1);
+      border-top: 3px solid var(--amarelo);
+      padding: 4.5rem 2rem;
+    }
+    .metodologia h2 { font-family: var(--font-titulo); font-size: 2rem; text-align: center; color: var(--castanho-esc); margin-bottom: 0.4rem; }
+    .metodologia .sub { text-align: center; color: var(--texto-suave); margin-bottom: 2.5rem; font-size: 0.97rem; }
+
+    .table-wrap { max-width: 950px; margin: 0 auto; overflow-x: auto; border-radius: var(--radius); box-shadow: 0 4px 24px var(--sombra); }
+    table.w5h3 { width: 100%; border-collapse: collapse; }
+    table.w5h3 thead th {
+      background: var(--castanho-esc); color: var(--amarelo);
+      padding: 15px 22px; text-align: left;
+      font-size: 0.8rem; letter-spacing: 1.5px; text-transform: uppercase;
+    }
+    table.w5h3 tbody td { padding: 14px 22px; border-bottom: 1px solid rgba(0,0,0,0.06); vertical-align: top; }
+    table.w5h3 tbody tr:nth-child(even) td { background: rgba(245,166,35,0.05); }
+    table.w5h3 tbody tr:hover td { background: rgba(245,166,35,0.12); }
+    .sigla { font-weight: 900; color: var(--vermelho); font-size: 1rem; white-space: nowrap; }
+    .pergunta { font-weight: 700; color: var(--castanho-esc); white-space: nowrap; }
+    .resposta { color: #4a3728; font-size: 0.94rem; line-height: 1.6; }
+
+    @media(max-width:768px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <span class="nav-logo-icon"><img src="imagens\Gemini_Generated_Image_n6aacrn6aacrn6aa-Photoroom (1).png"></span>
+    <span class="nav-logo-nome">No Taco 'Bout It</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Início</a></li>
+    <li><a href="about.html">Sobre Nós</a></li>
+    <li><a href="products.html">Menu</a></li>
+    <li><a href="contact_us.html">Contactos</a></li>
+    <li><a href="login.html" class="nav-cta">Entrar</a></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <span class="page-header-icon"></span>
+  <h1>Sobre Nós</h1>
+  <p>Conheça a história e a missão do No Taco 'Bout It</p>
+</div>
+
+<!-- ABOUT CONTENT -->
+<div class="about-wrap">
+  <div class="about-grid fade-up">
+    <div class="about-txt">
+      <h2>A Nossa História</h2>
+      <p>O <strong>No Taco 'Bout It</strong> nasceu em 2026 com um sonho simples: trazer os sabores autênticos e vibrantes do México para Rio Maior. Fundado por Sueli Bastos, uma empreendedora apaixonada por gastronomia, o restaurante combina tradição mexicana com um ambiente moderno e acolhedor.</p>
+      <p>O nosso chef, Dinis Trincão, percorreu várias regiões do México — de Oaxaca à Cidade do México — para aprender as receitas originais, garantindo que cada prato é uma experiência genuína e inesquecível.</p>
+      <p>Mais do que comida, oferecemos uma viagem cultural. Decoração artesanal, música ao vivo e pratos que contam as histórias de um povo vibrante e hospitaleiro.</p>
+      <a href="products.html" class="btn btn-vermelho">Ver o Nosso Menu</a>
+    </div>
+    <div class="about-visual">
+      <span class="big-emoji"></span>
+      <h3>No Taco 'Bout It</h3>
+      <p>Culinária Mexicana Autêntica<br/>em Rio Maior desde 2026</p>
+    </div>
+  </div>
+
+  <div class="section-header">
+    <span class="section-tag">Os nossos pilares</span>
+    <h2 class="section-titulo">Os Nossos Valores</h2>
+    <div class="section-linha"></div>
+  </div>
+  <div class="valores-grid">
+    <div class="val-card"><div class="vi"></div><h4>Paixão</h4><p>Cada prato preparado com amor e dedicação total.</p></div>
+    <div class="val-card"><div class="vi"></div><h4>Frescura</h4><p>Ingredientes frescos e de qualidade todos os dias.</p></div>
+    <div class="val-card"><div class="vi"></div><h4>Autenticidade</h4><p>Receitas originais, sem compromissos.</p></div>
+    <div class="val-card"><div class="vi"></div><h4>Sustentabilidade</h4><p>Embalagens eco-friendly e zero desperdício alimentar.</p></div>
+    <div class="val-card"><div class="vi"></div><h4>Hospitalidade</h4><p>Cada cliente é tratado como da família.</p></div>
+  </div>
+</div>
+
+<!-- 5W3H -->
+<div class="metodologia">
+  <h2>Plano de Ação — Ferramenta 5W3H</h2>
+  <p class="sub">Análise estratégica do No Taco 'Bout It aplicando a metodologia 5W3H</p>
+  <div class="table-wrap">
+    <table class="w5h3">
+      <thead>
+        <tr>
+          <th>Sigla</th>
+          <th>Pergunta</th>
+          <th>Resposta — No Taco 'Bout It</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="sigla">WHAT</td>
+          <td class="pergunta">O quê?</td>
+          <td class="resposta">Restaurante mexicano com pratos tradicionais: tacos, burritos, quesadillas, nachos, enchiladas, guacamole e bebidas típicas como margaritas e agua de jamaica.</td>
+        </tr>
+        <tr>
+          <td class="sigla">WHY</td>
+          <td class="pergunta">Por quê?</td>
+          <td class="resposta">Existe uma procura crescente por culinária étnica e experiências gastronómicas únicas em Portugal. Poucos restaurantes mexicanos autênticos em Portugal criam uma clara oportunidade de mercado.</td>
+        </tr>
+        <tr>
+          <td class="sigla">WHERE</td>
+          <td class="pergunta">Onde?</td>
+          <td class="resposta">Rio Maior — área com elevada afluência turística e público jovem, ideal para o conceito vibrante e festivo do restaurante.</td>
+        </tr>
+        <tr>
+          <td class="sigla">WHEN</td>
+          <td class="pergunta">Quando?</td>
+          <td class="resposta">Abertura em setembro de 2026. Horário: 12h–15h e 19h–23h (seg–sex) e 12h–00h (sáb–dom). Música ao vivo todas as sextas-feiras a partir das 20h.</td>
+        </tr>
+        <tr>
+          <td class="sigla">WHO</td>
+          <td class="pergunta">Por quem?</td>
+          <td class="resposta">Equipa de jovens ainda a crescer: 1 chef especializado em culinária mexicana, 2 empregados de mesa, 1 cozinheiro auxiliar e 1 gestor/sócio.</td>
+        </tr>
+        <tr>
+          <td class="sigla">HOW</td>
+          <td class="pergunta">Como?</td>
+          <td class="resposta">Espaço arrendado e decorado com arte mexicana artesanal. Menu digital + presencial. Promoção via Instagram, TikTok e parcerias com influencers gastronómicos.</td>
+        </tr>
+        <tr>
+          <td class="sigla">HOW MUCH</td>
+          <td class="pergunta">Qual o custo?</td>
+          <td class="resposta">Investimento inicial estimado: ~50.000€ (obras, equipamento, mobiliário, stock inicial). Previsão de receita no 1º ano: ~150.000€. Break-even estimado: 18 meses.</td>
+        </tr>
+        <tr>
+          <td class="sigla">HOW MANY</td>
+          <td class="pergunta">Como avaliar?</td>
+          <td class="resposta">KPIs definidos: nº de clientes/semana, avaliação média Google (meta ≥4,5★), ticket médio por pessoa (~22€), taxa de retorno de clientes (&gt;40%) e seguidores nas redes sociais.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div class="footer-logo-txt">No Taco 'Bout It</div>
+      <p>Restaurante Mexicano Autêntico em Rio Maior. 🇲🇽🇵🇹</p>
+    </div>
+    <div class="footer-col">
+      <h4>Páginas</h4>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="about.html">Sobre Nós</a></li>
+        <li><a href="products.html">Menu</a></li>
+        <li><a href="contact_us.html">Contactos</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <p>Avenida Paulo VI, 42 · Rio Maior</p>
+      <p>+351 210 000 000</p>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 No Taco 'Bout It &nbsp;|&nbsp; Projeto de Área de Integração – 10º Ano</div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

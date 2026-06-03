@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>No Taco 'Bout It – Restaurante Mexicano</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Playfair+Display:wght@400;700&family=Nunito:wght@300;400;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* ===== HERO ===== */
+    .hero {
+      min-height: calc(100vh - 68px);
+      background: linear-gradient(140deg, var(--castanho-esc) 0%, #4a2812 40%, var(--vermelho-esc) 100%);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      padding: 3rem 2rem;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23f5a623' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-deco { position: absolute; font-size: 9rem; opacity: 0.05; pointer-events: none; }
+    .hero-deco.l { left: 3%; top: 15%; transform: rotate(-20deg); }
+    .hero-deco.r { right: 3%; bottom: 10%; transform: rotate(20deg); }
+    .hero-content { text-align: center; position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-block;
+      background: var(--amarelo); color: var(--castanho-esc);
+      font-weight: 900; font-size: 0.72rem; letter-spacing: 3px;
+      text-transform: uppercase; padding: 6px 20px; border-radius: 30px;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 9vw, 7rem);
+      color: var(--amarelo-claro);
+      text-shadow: 3px 4px 14px rgba(0,0,0,0.55);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+      animation: fadeUp 0.9s ease both;
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: rgba(255,255,255,0.78);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.9s 0.15s ease both;
+    }
+    .hero-desc {
+      color: rgba(255,255,255,0.65);
+      max-width: 480px; margin: 0 auto 2.5rem;
+      line-height: 1.8; font-size: 1rem;
+      animation: fadeUp 0.9s 0.3s ease both;
+    }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; animation: fadeUp 0.9s 0.45s ease both; }
+
+    /* ===== FEATURES ===== */
+    .features { padding: 5rem 2rem; background: var(--branco); }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.8rem; max-width: 1100px; margin: 0 auto;
+    }
+    .feat-card {
+      background: var(--creme); border-radius: var(--radius);
+      padding: 2rem 1.5rem; text-align: center;
+      border: 2px solid transparent;
+      transition: var(--trans);
+      box-shadow: 0 2px 12px var(--sombra);
+    }
+    .feat-card:hover { border-color: var(--amarelo); transform: translateY(-8px); box-shadow: 0 14px 32px var(--sombra); }
+    .feat-icon { font-size: 2.8rem; margin-bottom: 1rem; }
+    .feat-card h3 { font-family: var(--font-titulo); color: var(--castanho-esc); margin-bottom: 0.5rem; }
+    .feat-card p { color: var(--texto-suave); font-size: 0.93rem; line-height: 1.6; }
+
+    /* ===== PROMO ===== */
+    .promo {
+      background: linear-gradient(135deg, var(--verde), var(--verde-claro));
+      padding: 4.5rem 2rem; text-align: center; color: #fff;
+    }
+    .promo h2 { font-family: var(--font-display); font-size: 2.4rem; color: var(--amarelo-claro); margin-bottom: 0.8rem; }
+    .promo p { opacity: 0.9; font-size: 1.05rem; margin-bottom: 2rem; }
+
+    /* ===== NÚMEROS ===== */
+    .numeros { padding: 4rem 2rem; background: var(--castanho-esc); }
+    .numeros-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr));
+      gap: 2rem; max-width: 900px; margin: 0 auto; text-align: center;
+    }
+    .num-item .valor { font-family: var(--font-display); font-size: 3rem; color: var(--amarelo); }
+    .num-item .label { color: rgba(255,255,255,0.7); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-top: 0.3rem; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <span class="nav-logo-icon"><img src="imagens\Gemini_Generated_Image_n6aacrn6aacrn6aa-Photoroom (1).png"></span>
+    <span class="nav-logo-nome">No Taco 'Bout It</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Início</a></li>
+    <li><a href="about.html">Sobre Nós</a></li>
+    <li><a href="products.html">Menu</a></li>
+    <li><a href="contact_us.html">Contactos</a></li>
+    <li><a href="login.html" class="nav-cta">Entrar</a></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-deco l"></div>
+  <div class="hero-deco r"></div>
+  <div class="hero-content">
+    <span class="hero-badge">🇲🇽 Autêntico · Vibrante · Delicioso</span>
+    <h1 class="hero-title">No Taco 'Bout It</h1>
+    <p class="hero-sub">Restaurante Mexicano · Rio Maior</p>
+    <p class="hero-desc">Sabores autênticos do México no coração de Portugal. Cada prato é uma viagem, cada mordida conta uma história.</p>
+    <div class="hero-btns">
+      <a href="products.html" class="btn btn-vermelho">Ver Menu</a>
+      <a href="contact_us.html" class="btn btn-outline">Reservar Mesa</a>
+    </div>
+  </div>
+</section>
+
+<!-- NÚMEROS -->
+<div class="numeros">
+  <div class="numeros-grid">
+    <div class="num-item"><div class="valor">28+</div><div class="label">Pratos no Menu</div></div>
+    <div class="num-item"><div class="valor">500+</div><div class="label">Clientes/Mês</div></div>
+    <div class="num-item"><div class="valor">4.8★</div><div class="label">Avaliação Google</div></div>
+    <div class="num-item"><div class="valor">100%</div><div class="label">Receitas Autênticas</div></div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div class="features">
+  <div class="section-header">
+    <span class="section-tag">Porque nos escolher</span>
+    <h2 class="section-titulo">Uma experiência única</h2>
+    <div class="section-linha"></div>
+  </div>
+  <div class="features-grid">
+    <div class="feat-card">
+      <div class="feat-icon"><img src="imagens\Gemini_Generated_Image_n6aacrn6aacrn6aa-Photoroom (1).png"></div>
+      <h3>Receitas Autênticas</h3>
+      <p>Pratos tradicionais mexicanos preparados com ingredientes frescos e muito amor.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon"></div>
+      <h3>Temperos Importados</h3>
+      <p>Especiarias e molhos diretamente importados do México para total autenticidade.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon"></div>
+      <h3>Chef Especializado</h3>
+      <p>A nossa equipa foi treinada nas melhores cozinhas mexicanas.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon"></div>
+      <h3>Ambiente Festivo</h3>
+      <p>Música ao vivo às sextas-feiras. Uma noite inesquecível garantida!</p>
+    </div>
+  </div>
+</div>
+
+<!-- PROMO -->
+<div class="promo">
+  <h2>Música ao Vivo toda Sexta-feira!</h2>
+  <p>Mariachi e bebida de boas-vindas a partir das 20h. Reserva necessária.</p>
+  <a href="contact_us.html" class="btn btn-vermelho">Fazer Reserva</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div class="footer-logo-txt"> No Taco 'Bout It</div>
+      <p>O melhor restaurante mexicano de Portugal, desde 2026.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Páginas</h4>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="about.html">Sobre Nós</a></li>
+        <li><a href="products.html">Menu</a></li>
+        <li><a href="contact_us.html">Contactos</a></li>
+        <li><a href="login.html">Entrar</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Horário</h4>
+      <p>Seg–Sex: 12h–15h / 19h–23h</p>
+      <p>Sáb–Dom: 12h–00h</p>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <p>Rio Maior, 42 · Santarém</p>
+      <p>+351 210 000 000</p>
+      <p>info@tacoaboutit.pt</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 No Taco 'Bout It – Restaurante Mexicano &nbsp;|&nbsp; Projeto de Área de Integração – 10º Ano
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

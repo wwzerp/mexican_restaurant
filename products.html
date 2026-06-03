@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>No Taco 'Bout It – Menu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Playfair+Display:wght@400;700&family=Nunito:wght@300;400;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .menu-wrap { max-width: 1100px; margin: 0 auto; padding: 3rem 2rem 2rem; }
+
+    /* Categoria */
+    .cat-titulo {
+      font-family: var(--font-titulo); font-size: 1.6rem;
+      color: var(--castanho-esc); margin: 3rem 0 1.4rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 3px solid var(--amarelo);
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    /* Cards grid */
+    .pratos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 1.5rem;
+    }
+    .prato {
+      background: var(--branco); border-radius: var(--radius);
+      overflow: hidden; box-shadow: 0 2px 14px var(--sombra);
+      transition: var(--trans);
+    }
+    .prato:hover { transform: translateY(-6px); box-shadow: 0 12px 32px var(--sombra); }
+    
+    .prato-banner {
+      height: 110px; display: flex; align-items: center;
+      justify-content: center; font-size: 3.2rem;
+      overflow: hidden; /* Garante que a imagem não saia do card */
+    }
+    
+    /* Nova regra para as imagens ficarem perfeitas */
+    .prato-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .bg-r { background: linear-gradient(135deg, var(--vermelho-esc), var(--vermelho)); }
+    .bg-a { background: linear-gradient(135deg, #c87d2a, var(--amarelo)); }
+    .bg-v { background: linear-gradient(135deg, var(--verde), var(--verde-claro)); }
+    .bg-c { background: linear-gradient(135deg, var(--castanho-esc), var(--castanho)); }
+    .bg-l { background: linear-gradient(135deg, #a0522d, var(--laranja)); }
+
+    .prato-info { padding: 1.2rem 1.2rem 1.4rem; }
+    .prato-info h3 { font-weight: 800; color: var(--castanho-esc); margin-bottom: 0.3rem; }
+    .prato-info p { color: var(--texto-suave); font-size: 0.88rem; line-height: 1.55; margin-bottom: 1rem; }
+    .prato-rodape { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .preco { font-weight: 900; font-size: 1.15rem; color: var(--vermelho); }
+    .badge {
+      font-size: 0.72rem; font-weight: 800; padding: 3px 10px; border-radius: 20px;
+    }
+    .badge-p { background: rgba(192,57,43,0.1); color: var(--vermelho); }
+    .badge-v { background: rgba(26,107,42,0.1); color: var(--verde); }
+    .badge-s { background: rgba(245,166,35,0.15); color: #8a6200; }
+
+    .btn-add {
+      margin-top: 0.9rem; width: 100%; padding: 9px; font-size: 0.85rem;
+    }
+
+    /* Filtros */
+    .filtros {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.5rem;
+    }
+    .filtro {
+      padding: 7px 18px; border-radius: 25px; border: 2px solid var(--amarelo);
+      background: transparent; cursor: pointer; font-weight: 700; font-size: 0.83rem;
+      font-family: var(--font-corpo); color: var(--castanho); transition: var(--trans);
+    }
+    .filtro.ativo, .filtro:hover { background: var(--amarelo); color: var(--castanho-esc); }
+
+    /* Carrinho fixo */
+    .carrinho-btn {
+      position: fixed; bottom: 28px; left: 28px;
+      background: var(--vermelho); color: #fff;
+      border: none; border-radius: 50px; padding: 14px 22px;
+      font-weight: 800; font-size: 0.95rem; font-family: var(--font-corpo);
+      cursor: pointer; box-shadow: 0 6px 20px rgba(192,57,43,0.45);
+      transition: var(--trans); display: flex; align-items: center; gap: 8px;
+      z-index: 100;
+    }
+    .carrinho-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(192,57,43,0.55); }
+    .carrinho-count {
+      background: var(--amarelo); color: var(--castanho-esc);
+      font-weight: 900; padding: 2px 8px; border-radius: 20px; font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <span class="nav-logo-icon"><img src="imagens\Gemini_Generated_Image_n6aacrn6aacrn6aa-Photoroom (1).png"></span>
+    <span class="nav-logo-nome">No Taco 'Bout It</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Início</a></li>
+    <li><a href="about.html">Sobre Nós</a></li>
+    <li><a href="products.html">Menu</a></li>
+    <li><a href="contact_us.html">Contactos</a></li>
+    <li><a href="login.html" class="nav-cta">Entrar</a></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <img src="imagens/Gemini_Generated_Image_n6aacrn6aacrn6aa-Photoroom (1).png" style="width:170px;height:170px;object-fit:contain;display:block;margin:0 auto 0.8rem;">
+  <h1>O Nosso Menu</h1>
+  <p>Sabores autênticos diretos do coração do México</p>
+</div>
+
+<div class="menu-wrap">
+
+  <!-- Filtros -->
+  <div class="filtros">
+    <button class="filtro ativo" onclick="filtrar('todos', this)">Todos</button>
+    <button class="filtro" onclick="filtrar('entradas', this)">Entradas</button>
+    <button class="filtro" onclick="filtrar('principais', this)">Principais</button>
+    <button class="filtro" onclick="filtrar('bebidas', this)">Bebidas</button>
+    <button class="filtro" onclick="filtrar('sobremesas', this)">Sobremesas</button>
+  </div>
+
+  <!-- ENTRADAS -->
+  <h2 class="cat-titulo" data-cat="entradas">Entradas & Petiscos</h2>
+  <div class="pratos-grid" data-cat="entradas">
+    <div class="prato">
+      <div class="prato-banner"><img src="imagens\Classic-Guacamole-1.jpeg" alt="Guacamole Clássico"></div>
+      <div class="prato-info">
+        <h3>Guacamole Clássico</h3>
+        <p>Abacate fresco, tomate, cebola, coentros e lima. Servido com nachos artesanais.</p>
+        <div class="prato-rodape">
+          <span class="preco">7,50 €</span>
+          <span class="badge badge-v">🌿 Vegetariano</span>
+        </div>
+        <button class="btn btn-verde btn-add" onclick="addCart('Guacamole Clássico','7,50')">Adicionar</button>
+      </div>
+    </div>
+    <div class="prato">
+      <div class="prato-banner"><img src="imagens\286.jpg" alt="Nachos El Sabor"></div>
+      <div class="prato-info">
+        <h3>Nachos No Taco 'Bout It</h3>
+        <p>Nachos crocantes com queijo derretido, jalapeños, sour cream e molho pico de gallo.</p>
+        <div class="prato-rodape">
+          <span class="preco">9,00 €</span>
+          <span class="badge badge-p">Picante</span>
+        </div>
+        <button class="btn btn-verde btn-add" onclick="addCart('Nachos El Sabor','9,00')">Adicionar</button>
+      </div>
+    </div>
+    <div class="prato">
+      <div class="prato-banner"><img src="imagens\quesadilla-com-creme-de-queijo.jpg" alt="Quesadilla de Queijo"></div>
+      <div class="prato-info">
+        <h3>Quesadilla de Queijo</h3>
+        <p>Tortilha recheada com cheddar e monterey jack. Servida com guacamole e salsa.</p>
+        <div class="prato-rodape">
+          <span class="preco">8,50 €</span>
+          <span class="badge badge-v">Vegetariano</span>
+        </div>
+        <button class="btn btn-verde btn-add" onclick="addCart('Quesadilla de Queijo','8,50')">Adicionar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRINCIPAIS -->
+  <h2 class="cat-titulo" data-cat="principais">Pratos Principais</h2>
+  <div class="pratos-grid" data-cat="principais">
+    <div class="prato">
+      <div class="prato-banner"><img src="imagens\transferir.jpg" alt="Tacos de Carne Assada"></div>
+      <div class="prato-info">
+        <h3>Tacos de Carne Assada</h3>
+        <p>Novilho marinado em adobo, cebola caramelizada, coentros e salsa verde. 3 unidades.</p>
+        <div class="prato-rodape">
+          <span class="preco">13,50 €</span>
+          <span class="badge badge-p">Médio</span>
+        </div>
+        <button class="btn btn-verde btn-add" onclick="addCart('Tacos de Carne Assada','13,50')">Adicionar</button>
+      </div>
+    </div>
+    <div class="prato">
+      <div class="prato-banner"><img src="imagens\Burrito-Supremo-WEBSITE--scaled.jpg" alt="Burrito Supremo"></div>
+      <div class="prato-info">
+        <h3>Burrito Supremo</h3>
+        <p>Tortilha recheada com arroz mexicano, feijão preto, frango, queijo, salsa e sour cream.</p>
+        <div class="prato-rodape">
+          <span class="preco">14,00 €</span>
+          <span class="badge badge-s">Suave</span>
+        </div>
+        <button class="btn btn-verde btn-add" onclick="addCart('Burrito Supremo','14,00')">Adicionar</button>
+      </div>
+    </div>
+    <div class="prato">
+      <div class="prato-banner"><img src="imagens\KVZXBAVJRVAARFP4EAQ46QE7ZE.avif" alt="Bowl Vegetariano"></div>
+      <div class="prato-info">
+        <h3>Bowl Vegetariano</h3>
+        <p>Arroz, feijão, milho, pimentos assados, abacate, queijo e molho chipotle de limão.</p>
+        <div class="prato-rodape">
+          <span class="preco">12,00 €</span>
+          <span class="badge badge-v">🌿 Vegetariano</span>
+        </div>
+        <button class="btn btn-verde btn-add" onclick="addCart('Bowl Vegetariano','12,00')">Adicionar</button>
+      </div>
+    </div>
+    <div class="prato">
+      <div class="prato-banner"><img src="imagens\ENCHILADAS-e1741255257507.jpg" alt="Enchiladas de Frango"></div>
+      <div class="prato-info">
+        <h3>Enchiladas de Frango</h3>
+        <p>Tortilhas recheadas com frango desfiado, cobertas com mole vermelho e queijo gratinado.</p>
+        <div class="prato-rodape">
+          <span class="preco">15,00 €</span>
+          <span class="badge badge-p">Picante</span>
+        </div>
+        <button class="btn btn-verde btn-add" onclick="addCart('Enchiladas de Frango','15,00')">Adicionar</button>
+      </div>
+    </div>
+    <div class="prato">
+      <div class="prato-banner"><img src="imagens\mexican-pulled-pork-carnitas-picture.jpg" alt="Carnitas"></div>
+      <div class="prato-info">
+        <h3>Carnitas</h3>
+        <p>Porco confitado em especiarias mexicanas, servido com tortilhas quentes, cebola e coentros.</p>
+        <div class="prato-rodape">
+          <span class="preco">16,00 €</span>
+          <span class="badge badge-p">Médio</span>
+        </div>
+        <button class="btn btn-verde btn-add" onclick="addCart('Carnitas','16,00')">Adicionar</button>
+      </div>
+    </div>
+    <div class="prato">
+      <div class="prato-banner"><img src="imagens\main-header.avif" alt="Tacos de Camarão"></div>
+      <div class="prato-info">
+        <h3>Tacos de Camarão</h3>
+        <p>Camarão grelhado com limão, chouriço mexicano, abacate e molho chipotle. 3 unidades.</p>
+        <div class="prato-rodape">
+          <span class="preco">16,50 €</span>
+          <span class="badge badge-s">Suave</span>
+        </div>
+        <button class="btn btn-verde btn-add" onclick="addCart('Tacos de Camarão','16,50')">Adicionar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BEBIDAS -->
+  <h2 class="cat-titulo" data-cat="bebidas">Bebidas</h2>
+  <div class="pratos-grid" data-cat="bebidas">
+    <div class="prato">
+      <div class="prato-banner bg-v"><img src="imagens\maxresdefault-2022-12-28T113537.740.jpg"></div>
+      <div class="prato-info">
+        <h3>Margarita Clássica</h3>
+        <p>Tequila, triple sec, sumo de lima fresca e sal na borda. O ícone mexicano.</p>
+        <div class="prato-rodape">
+          <span class="preco">8,00 €</span>
+          <span class="badge badge-p">Com álcool</span>
+        </div>
+        <button class="btn btn-verde btn-add" onclick="addCart('Margarita Clássica','8,00')">Adicionar</button>
+      </div>
+    </div>
+    <div class="prato">
+      <div class="prato-banner bg-r"><img src="imagens\v4-1200px-Make-Agua-De-Jamaica-Step-7.jpg"></div>
+      <div class="prato-info">
+        <h3>Agua de Jamaica</h3>
+        <p>Bebida refrescante de hibisco, levemente adocicada. Típica e muito aromática.</p>
+        <div class="prato-rodape">
+          <span class="preco">3,50 €</span>
+          <span class="badge badge-v">Sem álcool</span>
+        </div>
+        <button class="btn btn-verde btn-add" onclick="addCart('Agua de Jamaica','3,50')">Adicionar</button>
+      </div>
+    </div>
+    <div class="prato">
+      <div class="prato-banner bg-c"><img src="imagens\Cafe-de-olla-4-scaled.jpg"></div>
+      <div class="prato-info">
+        <h3>Café de Olla</h3>
+        <p>Café mexicano com canela e piloncillo. Servido quente ou gelado.</p>
+        <div class="prato-rodape">
+          <span class="preco">2,80 €</span>
+          <span class="badge badge-v">Sem álcool</span>
+        </div>
+        <button class="btn btn-verde btn-add" onclick="addCart('Café de Olla','2,80')">Adicionar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOBREMESAS -->
+  <h2 class="cat-titulo" data-cat="sobremesas">Sobremesas</h2>
+  <div class="pratos-grid" data-cat="sobremesas">
+    <div class="prato">
+      <div class="prato-banner bg-a"><img src="imagens\receitas_churros_danette_1400x670.jpg"></div>
+      <div class="prato-info">
+        <h3>Churros com Chocolate</h3>
+        <p>Churros estaladiços polvilhados com açúcar e canela, com molho de chocolate negro quente.</p>
+        <div class="prato-rodape">
+          <span class="preco">6,50 €</span>
+          <span class="badge badge-v">Vegetariano</span>
+        </div>
+        <button class="btn btn-verde btn-add" onclick="addCart('Churros com Chocolate','6,50')">Adicionar</button>
+      </div>
+    </div>
+    <div class="prato">
+      <div class="prato-banner bg-c"><img src="imagens\Web_2400_Recipe_Peanut_Butter_Tres_Leches_Cake.jpg"></div>
+      <div class="prato-info">
+        <h3>Tres Leches</h3>
+        <p>Bolo húmido encharcado em três tipos de leite, coberto com chantilly e canela.</p>
+        <div class="prato-rodape">
+          <span class="preco">5,50 €</span>
+          <span class="badge badge-v">Vegetariano</span>
+        </div>
+        <button class="btn btn-verde btn-add" onclick="addCart('Tres Leches','5,50')">Adicionar</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- CARRINHO FIXO -->
+<button class="carrinho-btn" id="cartBtn" onclick="verCarrinho()" style="display:none">
+  🛒 Carrinho <span class="carrinho-count" id="cartCount">0</span>
+</button>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div class="footer-logo-txt">No Taco 'Bout It</div>
+      <p>Menu sujeito a alterações sazonais.<br/>Informe-nos de alergias alimentares.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Páginas</h4>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="about.html">Sobre Nós</a></li>
+        <li><a href="contact_us.html">Contactos</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Horário</h4>
+      <p>Seg–Sex: 12h–15h / 19h–23h</p>
+      <p>Sáb–Dom: 12h–00h</p>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 No Taco 'Bout It &nbsp;|&nbsp; Projeto de Área de Integração – 10º Ano</div>
+</footer>
+
+<script src="main.js"></script>
+<script>
+  let cart = 0;
+
+  function addCart(nome, preco) {
+    cart++;
+    document.getElementById('cartCount').textContent = cart;
+    document.getElementById('cartBtn').style.display = 'flex';
+    toast(`🛒 ${nome} (${preco}€) adicionado!`);
+  }
+
+  function verCarrinho() {
+    toast(`🧾 Tens ${cart} item(ns) no carrinho!`);
+  }
+
+  function filtrar(cat, btn) {
+    document.querySelectorAll('.filtro').forEach(f => f.classList.remove('ativo'));
+    btn.classList.add('ativo');
+    const cats = document.querySelectorAll('.cat-titulo, .pratos-grid');
+    cats.forEach(el => {
+      if (cat === 'todos' || el.dataset.cat === cat) {
+        el.style.display = '';
+      } else {
+        el.style.display = 'none';
+      }
+    });
+  }
+</script>
+</body>
+</html>
